@@ -54,6 +54,14 @@ function executeWork(employee: DirectorInterface | TeacherInterface): string {
     }
 }
 
+function teachClass(todayClass: 'Math' | 'History'): string {
+    if (todayClass === 'Math') {
+        return 'Teaching Math';
+    } else {
+        return 'Teaching History';
+    }
+}
+
 // === Test ===
 // === Task 5 ===
 console.log(createEmployee(200));
@@ -64,3 +72,7 @@ console.log(createEmployee('$500'));
 
 console.log(executeWork(createEmployee(200)));
 console.log(executeWork(createEmployee(1000)));
+
+// === Task 7 ===
+console.log(teachClass('Math'));
+console.log(teachClass('History'));
