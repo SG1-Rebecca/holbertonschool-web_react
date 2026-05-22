@@ -6,11 +6,21 @@ interface Teacher {
     location: string;
     // Add the possibility to add any attribute to the Teacher object
     [key: string]: any;
-}
+};
 
 interface Directors extends Teacher {
     numberOfReports: number;
-}
+};
+
+interface printTeacherFunction {
+    (firstName: string, lastName: string): string;
+};
+
+// Store in the variable printTeacher the function
+const printTeacher = (firstName: string, lastName: string): string => {
+  // Returns the first letter of the first name followed by a dot and the last name
+  return `${firstName[0]}. ${lastName}`; 
+};
 
 const teacher1: Teacher = {
     firstName: "Chuck",
@@ -22,6 +32,7 @@ const teacher1: Teacher = {
 };
 
 console.log(teacher1);
+console.log(printTeacher(teacher1.firstName, teacher1.lastName));
 
 const teacher2: Teacher = {
     firstName: "Jane",
