@@ -22,6 +22,35 @@ const printTeacher = (firstName: string, lastName: string): string => {
   return `${firstName[0]}. ${lastName}`; 
 };
 
+class StudentClass {
+  firstName: string;
+  lastName: string;
+
+  constructor(firstName: string, lastName: string) {
+    this.firstName = firstName;
+    this.lastName = lastName;
+  }
+
+  workOnHomework(): string {
+    return 'Currently working'
+  }
+
+  displayName(): string {
+    return `${this.firstName}`;
+  }
+}
+
+// Constuctor of the class described through an interface
+interface StudentClassInterface {
+  workOnHomework(): string;
+  displayName(): string;
+}
+
+// Class described through an interface
+interface StudentClassConstructor {
+  new (firstName: string, lastName: string): StudentClassInterface;
+}
+
 const teacher1: Teacher = {
     firstName: "Chuck",
     lastName: "Norris",
@@ -33,6 +62,7 @@ const teacher1: Teacher = {
 
 console.log(teacher1);
 console.log(printTeacher(teacher1.firstName, teacher1.lastName));
+
 
 const teacher2: Teacher = {
     firstName: "Jane",
@@ -77,3 +107,7 @@ const director1: Directors = {
 };
 
 console.log(director1);
+
+const student1 = new StudentClass('Maura', 'Isles');
+console.log(student1.workOnHomework());
+console.log(student1.displayName());
